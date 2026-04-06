@@ -1,0 +1,49 @@
+
+body.home-bg{
+    background: url("../images/bradcam.png") no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+    margin: 0;
+    color: white;
+    background-color :#24626f
+    display: flex;
+}
+
+.bg-light {
+    background-color: #8ba2a6 !important;
+
+
+
+.home-bg .latest_trand_area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 70px;
+}
+
+/* Navbar fixed on top */
+.home-bg .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: white;
+    z-index: 10;
+}
+
+/* Navbar font color */
+.home-bg .navbar .nav-link,
+.home-bg .navbar-brand {
+    color: #000 !important;
+}
+
+/* Button styling */
+.boxed-btn3 {
+    background: #ff7f50;
+    color: white;
+    padding: 10px 25px;
+    display: inline-block;
+    border-radius: 5px;
+    text-decoration: none;
+}

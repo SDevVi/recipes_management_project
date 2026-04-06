@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #335143;
+    }
+</style>
+
+<section class="latest_trand_area" style="background: url('{% static 'images/bradcam.png' %}') no-repeat center center; background-size: cover; padding: 280px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="trand_info text-center text-white">
+                    <p>Thousands of recipes are waiting to be watched</p>
+                    <h3>Discover latest trending recipes</h3>
+                    <a href="{% url 'recipes:recipelist' %}" class="boxed-btn3"
+                       style="background:#ff7f50; color:white; padding:10px 25px; display:inline-block; border-radius:5px;">
+                       View all Recipes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

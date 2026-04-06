@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+
+    <a class="navbar-brand fs-2 fst-italic fw-bold" href="{% url 'recipes:home' %}">Recipe</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mx-auto fs-5 mb-2 mb-lg-0">
+
+        <!-- Home always visible -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'recipes:home' %}">Home</a>
+        </li>
+
+        {% if request.user.is_authenticated %}
+
+            <!-- View Recipes visible to all logged-in users -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'recipes:recipelist' %}">View Recipes</a>
+            </li>
+
+            <!-- Add Recipe only for admin -->
+            {% if request.user.is_superuser %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'recipes:addrecipe' %}">Add Recipe</a>
+                </li>
+            {% endif %}
+
+            <!-- Logout -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'recipes:logout' %}">Logout</a>
+            </li>
+
+        {% else %}
+
+            <!-- Guest links -->
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'recipes:login' %}">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'recipes:register' %}">Register</a>
+            </li>
+
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #30636c;
+    }
+</style>
+<div class="container mt-5 p-5 w-25 text-center border border-2 border-light">
+    <h3>Register</h3>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" value="Register" class="btn btn-primary mt-3">
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4">
+
+    <!-- Recipe Name -->
+    <h2 class="text-center mb-3">{{ recipe.name }} 🍲</h2>
+
+    <!-- Cuisine and Meal Type -->
+    <p class="text-center text-muted">{{ recipe.cuisine }} | {{ recipe.meal_type }}</p>
+
+    <div class="row">
+        <!-- Image -->
+        <div class="col-md-6">
+            <img src="{{ recipe.image.url }}" class="img-fluid rounded shadow">
+        </div>
+
+        <!-- Ingredients & Instructions -->
+        <div class="col-md-6">
+            <h4>Ingredients:</h4>
+            <ul>
+                {% for ingredient in recipe.ingredients.splitlines %}
+                    <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>Instructions:</h4>
+            <ol>
+                {% for step in recipe.instructions.splitlines %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Link to Add Review -->
+    {% if request.user.is_authenticated and not request.user.is_superuser %}
+        <a href="{% url 'recipes:addreview' recipe.id %}" class="btn btn-primary mb-3">
+            Add Review
+        </a>
+    {% endif %}
+
+    <!-- Display all reviews -->
+    <h4 class="mt-4">Reviews:</h4>
+    {% for review in reviews %}
+        <div class="border p-2 mb-2 rounded">
+            <strong>{{ review.user.username }}</strong> rated: {{ review.rating }}/5
+            <p>{{ review.comment }}</p>
+        </div>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'recipes:recipelist' %}" class="btn btn-secondary mt-3">Back to Recipes</a>
+
+</div>
+{% endblock %}
